@@ -4,6 +4,7 @@ import { inr, rupeeExact } from "@/lib/data";
 import { loadAll, requireUserId } from "@/lib/user";
 import { addHolding, addLiability, deleteHolding, deleteLiability, deleteMyData } from "@/app/actions";
 import { UpdateValueForm } from "@/components/UpdateValueForm";
+import { EditHoldingForm } from "@/components/EditHoldingForm";
 import { Card, Chip, Field, PageTitle, btnCls, inputCls } from "@/components/ui";
 
 const tagTone = { Live: "high", Statement: "info", Estimated: "med", "User-entered": "muted" } as const;
@@ -43,6 +44,7 @@ export default async function Holdings() {
                   <button aria-label={`Delete ${h.name}`} className="grid min-h-11 min-w-11 place-items-center rounded-full text-muted hover:text-notfeasible"><Trash2 size={18} aria-hidden /></button>
                 </form>
               </div>
+              <EditHoldingForm h={h} goals={goals.map((g) => ({ id: g.id, label: g.label }))} today={today} />
             </li>
           ))}
         </ul>

@@ -60,6 +60,28 @@ export async function updateHoldingValue(_prev: SaveState, f: FormData): Promise
   return { ok: true, message: `Saved ₹${Math.round(value).toLocaleString("en-IN")}` };
 }
 
+export async function updateHolding(_prev: SaveState, f: FormData): Promise<SaveState> {
+  const userId = await requireUserId();
+  const id = Number(f.get("id"));
+  const name = text(f, "name");
+  const cls = text(f, "asset_class");
+  const tag = text(f, "tag");
+  const asOf = text(f, "as_of", 10);
+  if (!name) return { ok: false, message: "Name is required." };
+  if (!ASSET_CLASSES.some((c) => c.value === cls)) return { ok: false, message: "Pick a valid type." };
+  if (!["Statement", "Estimated", "User-entered"].includes(tag)) return { ok: false, message: "Pick a valid source." };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf)) return { ok: false, message: "Enter a valid date." };
+  let value: number;
+  try { value = money(f, "value", { min: 0 }); } catch { return { ok: false, message: "Enter a number for the value." }; }
+  const goalId = Number(f.get("goal_id")) || null;
+  const rows = await sql`UPDATE holdings SET name = ${name}, asset_class = ${cls}, value = ${value}, tag = ${tag}, as_of = ${asOf}, goal_id = ${goalId}
+    WHERE id = ${id} AND user_id = ${userId} RETURNING id`;
+  if (!rows.length) return { ok: false, message: "Could not find this holding. Refresh the page." };
+  await recordSnapshot(userId);
+  revalidatePath("/", "layout");
+  return { ok: true, message: "Saved" };
+}
+
 export async function deleteHolding(f: FormData) {
   const userId = await requireUserId();
   await sql`DELETE FROM holdings WHERE id = ${Number(f.get("id"))} AND user_id = ${userId}`;
