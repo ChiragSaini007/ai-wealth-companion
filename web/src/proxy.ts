@@ -1,6 +1,6 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
-const isPublic = createRouteMatcher(["/", "/demo(.*)", "/sign-in(.*)", "/sign-up(.*)", "/legal(.*)"]);
+const isPublic = createRouteMatcher(["/", "/demo(.*)", "/sign-in(.*)", "/sign-up(.*)", "/legal(.*)", "/api/health"]);
 
 export default clerkMiddleware(async (auth, req) => {
   if (!isPublic(req)) await auth.protect();
