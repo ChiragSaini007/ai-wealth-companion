@@ -1,0 +1,246 @@
+{
+  "persona": "Illustrative, age 34, Bengaluru, Rs 1.5 lakh a month",
+  "as_of": "2026-11-16",
+  "investable_per_month": 200000,
+  "total_monthly_needed": 579297,
+  "shortfall_per_month": 379297,
+  "goals": [
+    {
+      "key": "safety_net",
+      "label": "Safety net",
+      "years": 1,
+      "inflation": 0.055,
+      "return": 0.065,
+      "future_amount": 949500,
+      "monthly_needed": 76795,
+      "monthly_invested": 0,
+      "gap_per_month": 76795,
+      "pct_funded": 1.0111,
+      "scenarios": {
+        "conservative": 78608,
+        "base": 76795,
+        "optimistic": 75008
+      },
+      "status": "Funded",
+      "detail": {}
+    },
+    {
+      "key": "home",
+      "label": "Home",
+      "years": 5,
+      "inflation": 0.08,
+      "return": 0.08,
+      "future_amount": 4407984,
+      "monthly_needed": 59991,
+      "monthly_invested": 51000,
+      "gap_per_month": 8991,
+      "pct_funded": 0.4667,
+      "scenarios": {
+        "conservative": 67690,
+        "base": 59991,
+        "optimistic": 53079
+      },
+      "status": "Stretch",
+      "detail": {
+        "future_price": 17631936.9216,
+        "down_payment": 4407984.2304
+      }
+    },
+    {
+      "key": "education",
+      "label": "Child's education",
+      "years": 20,
+      "inflation": 0.09,
+      "return": 0.1,
+      "future_amount": 22417643,
+      "monthly_needed": 29521,
+      "monthly_invested": 30000,
+      "gap_per_month": 0,
+      "pct_funded": 0.1801,
+      "scenarios": {
+        "conservative": 50024,
+        "base": 29521,
+        "optimistic": 17176
+      },
+      "status": "On track",
+      "detail": {}
+    },
+    {
+      "key": "fi",
+      "label": "Financial independence",
+      "years": 16,
+      "inflation": 0.055,
+      "return": 0.1,
+      "future_amount": 141315762,
+      "monthly_needed": 300393,
+      "monthly_invested": 120000,
+      "gap_per_month": 180393,
+      "pct_funded": 0.1236,
+      "scenarios": {
+        "conservative": 457453,
+        "base": 300393,
+        "optimistic": 195230
+      },
+      "status": "Not feasible",
+      "detail": {
+        "annual_spend_then": 4239472.8588,
+        "withdrawal": 0.03,
+        "coast_number": 30754427.1486
+      }
+    },
+    {
+      "key": "runway",
+      "label": "Founder runway",
+      "years": 4,
+      "inflation": 0.055,
+      "return": 0.08,
+      "future_amount": 6344827,
+      "monthly_needed": 112597,
+      "monthly_invested": 115000,
+      "gap_per_month": 0,
+      "pct_funded": 0.2573,
+      "scenarios": {
+        "conservative": 120876,
+        "base": 112597,
+        "optimistic": 104877
+      },
+      "status": "On track",
+      "detail": {}
+    }
+  ],
+  "net_worth": {
+    "reported": 19220000,
+    "conservative": 16595000,
+    "gap": 2625000,
+    "liabilities": 5200000
+  },
+  "net_worth_change_week": 210000,
+  "holdings": [
+    {
+      "name": "Direct equity",
+      "class": "equity",
+      "value": 2200000,
+      "tag": "Live",
+      "as_of": "2026-11-16",
+      "conservative": 2200000,
+      "share": 0.0901
+    },
+    {
+      "name": "Mutual funds",
+      "class": "mf",
+      "value": 4100000,
+      "tag": "Statement",
+      "as_of": "2026-11-10",
+      "conservative": 4100000,
+      "share": 0.1679
+    },
+    {
+      "name": "US stocks (INR)",
+      "class": "foreign",
+      "value": 900000,
+      "tag": "Statement",
+      "as_of": "2026-11-10",
+      "conservative": 900000,
+      "share": 0.0369
+    },
+    {
+      "name": "Fixed deposits",
+      "class": "fd",
+      "value": 1800000,
+      "tag": "Statement",
+      "as_of": "2026-11-05",
+      "conservative": 1800000,
+      "share": 0.0737
+    },
+    {
+      "name": "Gold (ETF + jewellery)",
+      "class": "gold",
+      "value": 700000,
+      "tag": "Estimated",
+      "as_of": "2026-11-08",
+      "conservative": 700000,
+      "share": 0.0287
+    },
+    {
+      "name": "EPF / PPF / NPS",
+      "class": "epf",
+      "value": 2800000,
+      "tag": "Statement",
+      "as_of": "2026-10-31",
+      "conservative": 2800000,
+      "share": 0.1147
+    },
+    {
+      "name": "Flat (Bengaluru)",
+      "class": "property",
+      "value": 9500000,
+      "tag": "Estimated",
+      "as_of": "2026-06-20",
+      "conservative": 8075000,
+      "share": 0.389
+    },
+    {
+      "name": "Vested ESOPs",
+      "class": "esop_vested",
+      "value": 800000,
+      "tag": "Estimated",
+      "as_of": "2026-09-30",
+      "conservative": 800000,
+      "share": 0.0328
+    },
+    {
+      "name": "Unvested ESOPs",
+      "class": "esop_unvested",
+      "value": 1200000,
+      "tag": "Estimated",
+      "as_of": "2026-09-30",
+      "conservative": 0,
+      "share": 0.0491
+    },
+    {
+      "name": "Savings and idle cash",
+      "class": "cash",
+      "value": 420000,
+      "tag": "Live",
+      "as_of": "2026-11-16",
+      "conservative": 420000,
+      "share": 0.0172
+    }
+  ],
+  "allocation": {
+    "equity": 0.0901,
+    "mf": 0.1679,
+    "foreign": 0.0369,
+    "fd": 0.0737,
+    "gold": 0.0287,
+    "epf": 0.1147,
+    "property": 0.389,
+    "esop_vested": 0.0328,
+    "esop_unvested": 0.0491,
+    "cash": 0.0172
+  },
+  "lrs": {
+    "used_usd": 9500,
+    "remaining_usd": 240500,
+    "pct_used": 0.038,
+    "tcs_inr": 0,
+    "rules_as_of": "2026-11-16"
+  },
+  "levers": {
+    "fi_corpus_by_withdrawal": {
+      "0.04": 105986821,
+      "0.03": 141315762,
+      "0.025": 169578914
+    },
+    "fi_monthly_by_return": {
+      "0.08": 364960,
+      "0.1": 300393,
+      "0.12": 245501
+    },
+    "education_cost_by_inflation": {
+      "0.07": 15478738,
+      "0.09": 22417643,
+      "0.12": 38585172
+    }
+  }
+}

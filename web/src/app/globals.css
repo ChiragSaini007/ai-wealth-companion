@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* Tokens synced from docs/brand-guidelines.md (see assets/design-tokens.css) */
+:root {
+  --paper: #faf8f4;
+  --surface: #ffffff;
+  --ink: #16211f;
+  --ink-muted: #5a6865;
+  --line: #e4e0d8;
+  --teal: #0f4c45;
+  --teal-dark: #0a3631;
+  --teal-light: #d8e8e4;
+  --clay: #c8793a;
+  --clay-dark: #8f4f1f;
+  --clay-light: #f6e4d3;
+  --funded: #2e7d5b;
+  --funded-light: #ddefe6;
+  --ontrack: #2f6f8f;
+  --ontrack-light: #dcebf3;
+  --stretch: #b9722c;
+  --stretch-light: #f6e4d3;
+  --notfeasible: #b4472f;
+  --notfeasible-light: #f6dcd5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1716;
+    --surface: #17211f;
+    --ink: #eef2f0;
+    --ink-muted: #9fb0ac;
+    --line: #2a3835;
+    --teal: #7fc4b8;
+    --teal-dark: #a6d9cf;
+    --teal-light: #1d3a36;
+    --clay-dark: #e3a572;
+    --clay-light: #3a2a1c;
+    --funded: #62bd94;
+    --funded-light: #1b3329;
+    --ontrack: #79b4d3;
+    --ontrack-light: #1b2f3a;
+    --stretch: #e0a259;
+    --stretch-light: #3a2a1c;
+    --notfeasible: #e58b76;
+    --notfeasible-light: #3d2019;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-teal: var(--teal);
+  --color-teal-dark: var(--teal-dark);
+  --color-teal-light: var(--teal-light);
+  --color-clay: var(--clay);
+  --color-funded: var(--funded);
+  --color-ontrack: var(--ontrack);
+  --color-stretch: var(--stretch);
+  --color-notfeasible: var(--notfeasible);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-fraunces);
+  --font-mono: var(--font-jetbrains);
+  --radius-card: 14px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.num { font-family: var(--font-fraunces), Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
+
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.bar-fill { transform-origin: left; animation: fill 600ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .bar-fill { animation: none; } }
+
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 6px; }
