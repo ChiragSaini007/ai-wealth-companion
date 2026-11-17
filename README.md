@@ -19,3 +19,6 @@ Phase 0 and the front half of Phase 1 on illustrative data. Not yet built: real 
 
 ## Deploy setup
 Needs env vars (set by the Vercel Marketplace integrations for Neon and Clerk): `DATABASE_URL`, `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`. Optional: `NEXT_PUBLIC_SEBI_REG_NO` shown on the Disclosures page. Tables are created automatically on first use. Tests: `cd web && npm test`.
+
+## Notes
+Commits must use the GitHub account email, otherwise Vercel blocks the auto-deploy on the Hobby plan.
