@@ -2,8 +2,9 @@ import { Trash2 } from "lucide-react";
 import { ASSET_CLASSES, netWorth } from "@/lib/engine";
 import { inr, rupeeExact } from "@/lib/data";
 import { loadAll, requireUserId } from "@/lib/user";
-import { addHolding, addLiability, deleteHolding, deleteLiability, deleteMyData, updateHoldingValue } from "@/app/actions";
-import { Card, Chip, Field, PageTitle, btnCls, btnGhost, inputCls } from "@/components/ui";
+import { addHolding, addLiability, deleteHolding, deleteLiability, deleteMyData } from "@/app/actions";
+import { UpdateValueForm } from "@/components/UpdateValueForm";
+import { Card, Chip, Field, PageTitle, btnCls, inputCls } from "@/components/ui";
 
 const tagTone = { Live: "high", Statement: "info", Estimated: "med", "User-entered": "muted" } as const;
 
@@ -17,8 +18,8 @@ export default async function Holdings() {
     <div className="space-y-4">
       <PageTitle title="Holdings" sub="Everything you own and owe. Update values when you check statements." />
       <div className="grid grid-cols-2 gap-3">
-        <Card><p className="text-sm text-muted">Reported</p><p className="num text-3xl">{inr(nw.reported)}</p></Card>
-        <Card><p className="text-sm text-muted">Cautious</p><p className="num text-3xl">{inr(nw.conservative)}</p></Card>
+        <Card><p className="text-sm text-muted">Reported</p><p className="num text-3xl">{inr(nw.reported)}</p><p className="text-xs text-muted">{rupeeExact(nw.reported)}</p></Card>
+        <Card><p className="text-sm text-muted">Cautious</p><p className="num text-3xl">{inr(nw.conservative)}</p><p className="text-xs text-muted">{rupeeExact(nw.conservative)}</p></Card>
       </div>
 
       <Card>
@@ -28,7 +29,7 @@ export default async function Holdings() {
           {holdings.map((h) => (
             <li key={h.id} className="py-3">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="font-medium">{h.name}</span><span className="font-semibold">{inr(h.value, { compact: true })}</span>
+                <span className="font-medium">{h.name}</span><span className="font-semibold">{rupeeExact(h.value)}</span>
               </div>
               <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">
                 <Chip tone={tagTone[h.tag as keyof typeof tagTone] ?? "muted"}>{h.tag}</Chip>
@@ -36,12 +37,7 @@ export default async function Holdings() {
                 {h.goal_id && <span>→ {goals.find((g) => g.id === h.goal_id)?.label}</span>}
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2">
-                <form action={updateHoldingValue} className="flex items-center gap-2">
-                  <input type="hidden" name="id" value={h.id} />
-                  <label className="sr-only" htmlFor={`v${h.id}`}>New value for {h.name}</label>
-                  <input id={`v${h.id}`} name="value" inputMode="numeric" defaultValue={Math.round(h.value)} className={`${inputCls} !w-36`} />
-                  <button className={btnGhost}>Update</button>
-                </form>
+                <UpdateValueForm id={h.id} name={h.name} value={h.value} />
                 <form action={deleteHolding}>
                   <input type="hidden" name="id" value={h.id} />
                   <button aria-label={`Delete ${h.name}`} className="grid min-h-11 min-w-11 place-items-center rounded-full text-muted hover:text-notfeasible"><Trash2 size={18} aria-hidden /></button>

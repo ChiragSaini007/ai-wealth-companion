@@ -47,13 +47,17 @@ export async function addHolding(f: FormData) {
   revalidatePath("/", "layout");
 }
 
-export async function updateHoldingValue(f: FormData) {
+export type SaveState = { ok: boolean; message: string } | null;
+export async function updateHoldingValue(_prev: SaveState, f: FormData): Promise<SaveState> {
   const userId = await requireUserId();
   const id = Number(f.get("id"));
-  const value = money(f, "value", { min: 0 });
-  await sql`UPDATE holdings SET value = ${value}, as_of = current_date WHERE id = ${id} AND user_id = ${userId}`;
+  let value: number;
+  try { value = money(f, "value", { min: 0 }); } catch { return { ok: false, message: "Enter a number, for example 250000." }; }
+  const rows = await sql`UPDATE holdings SET value = ${value}, as_of = current_date WHERE id = ${id} AND user_id = ${userId} RETURNING id`;
+  if (!rows.length) return { ok: false, message: "Could not find this holding. Refresh the page." };
   await recordSnapshot(userId);
   revalidatePath("/", "layout");
+  return { ok: true, message: `Saved ₹${Math.round(value).toLocaleString("en-IN")}` };
 }
 
 export async function deleteHolding(f: FormData) {

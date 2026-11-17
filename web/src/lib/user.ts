@@ -19,14 +19,14 @@ export async function loadAll(userId: string) {
   await ensureSchema();
   const [p, h, l, g, s] = await Promise.all([
     sql`SELECT * FROM profiles WHERE user_id = ${userId}`,
-    sql`SELECT * FROM holdings WHERE user_id = ${userId} ORDER BY value DESC`,
+    sql`SELECT *, as_of::text AS as_of_text FROM holdings WHERE user_id = ${userId} ORDER BY value DESC`,
     sql`SELECT * FROM liabilities WHERE user_id = ${userId} ORDER BY outstanding DESC`,
     sql`SELECT * FROM goals WHERE user_id = ${userId} ORDER BY years ASC, id ASC`,
     sql`SELECT day::text AS day, reported, conservative FROM nw_snapshots WHERE user_id = ${userId} ORDER BY day ASC LIMIT 400`,
   ]);
   const profile: Profile | null = p[0] ? { user_id: userId, consent_at: p[0].consent_at ? String(p[0].consent_at) : null,
     monthly_spend: p[0].monthly_spend == null ? null : num(p[0].monthly_spend), investable: p[0].investable == null ? null : num(p[0].investable), city: p[0].city } : null;
-  const holdings: Holding[] = h.map((r) => ({ id: r.id, name: r.name, asset_class: r.asset_class, value: num(r.value), tag: r.tag, as_of: String(r.as_of).slice(0, 10), goal_id: r.goal_id }));
+  const holdings: Holding[] = h.map((r) => ({ id: r.id, name: r.name, asset_class: r.asset_class, value: num(r.value), tag: r.tag, as_of: String(r.as_of_text).slice(0, 10), goal_id: r.goal_id }));
   const liabilities: Liability[] = l.map((r) => ({ id: r.id, name: r.name, outstanding: num(r.outstanding) }));
   const goals: GoalRow[] = g.map((r) => ({ id: r.id, kind: r.kind, label: r.label, years: num(r.years), params: r.params, current_amount: num(r.current_amount), monthly_invested: num(r.monthly_invested) }));
   const history = s.map((r) => ({ day: String(r.day), reported: num(r.reported), conservative: num(r.conservative) }));
