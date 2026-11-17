@@ -89,3 +89,17 @@ export function Illustrative() {
     </p>
   );
 }
+
+export const inputCls = "min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base outline-none focus:border-teal";
+export const btnCls = "inline-flex min-h-11 items-center justify-center rounded-full bg-teal px-5 text-sm font-semibold text-white hover:bg-teal-dark";
+export const btnGhost = "inline-flex min-h-11 items-center justify-center rounded-full border border-line px-4 text-sm font-medium text-ink hover:bg-teal-light";
+
+export function Field({ label, name, hint, ...rest }: { label: string; name: string; hint?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <label className="block text-sm">
+      <span className="mb-1 block font-medium">{label}</span>
+      <input name={name} className={inputCls} {...rest} />
+      {hint && <span className="mt-0.5 block text-xs text-muted">{hint}</span>}
+    </label>
+  );
+}
